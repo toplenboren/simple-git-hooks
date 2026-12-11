@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-const {checkSimpleGitHooksInDependencies, getProjectRootDirectory, setHooksFromConfig, skipInstall} = require("./simple-git-hooks");
+import { checkSimpleGitHooksInDependencies, getProjectRootDirectory, setHooksFromConfig, skipInstall } from './simple-git-hooks.js';
 
 
 /**

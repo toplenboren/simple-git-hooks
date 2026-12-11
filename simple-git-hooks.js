@@ -1,7 +1,7 @@
-const fs = require('fs')
-const path = require('path')
-const url = require('url')
-const { execSync } = require('child_process');
+import fs from 'fs'
+import path from 'path'
+import url from 'url'
+import { execSync } from 'child_process'
 
 const CONFIG_ERROR = '[ERROR] Config was not found! Please add `.simple-git-hooks.cjs` or `.simple-git-hooks.js` or `.simple-git-hooks.mjs` or `simple-git-hooks.cjs` or `simple-git-hooks.js` or `simple-git-hooks.mjs` or `.simple-git-hooks.json` or `simple-git-hooks.json` or `simple-git-hooks` entry in package.json.\r\nCheck README for details'
 
@@ -469,12 +469,12 @@ async function _getConfigFromFile(projectRootPath, fileName) {
         const filePath = path.isAbsolute(fileName)
             ? fileName
             : path.normalize(projectRootPath + '/' + fileName)
-        if (filePath === __filename) {
+        if (filePath === url.fileURLToPath(import.meta.url)) {
             return undefined
         }
-        // handle `.json` with `require`, `import()` requires `with:{type:'json'}` which does not work for all engines
+        // handle `.json` with `JSON.parse`, `import()` requires `with:{type:'json'}` which does not work for all engines
         if (filePath.endsWith('.json')) {
-            return require(filePath)
+            return JSON.parse(fs.readFileSync(filePath, 'utf8'))
         }
         const result =  await import(url.pathToFileURL(filePath)) // handle `.cjs`, `.js`, `.mjs`
         return result.default || result
@@ -508,7 +508,7 @@ function skipInstall() {
     return false;
 }
 
-module.exports = {
+export {
     checkSimpleGitHooksInDependencies,
     setHooksFromConfig,
     getProjectRootDirectoryFromNodeModules,

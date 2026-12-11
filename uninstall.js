@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-const {removeHooks} = require("./simple-git-hooks");
+import { removeHooks } from './simple-git-hooks.js';
 
 
 /**

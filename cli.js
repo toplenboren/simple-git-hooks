@@ -4,10 +4,10 @@
 /**
  * A CLI tool to change the git hooks to commands from config
  */
-const {setHooksFromConfig, skipInstall} = require('./simple-git-hooks')
+import { setHooksFromConfig, skipInstall } from './simple-git-hooks.js'
 
-if(skipInstall()) {
-    return;
+if (skipInstall()) {
+    process.exit(0)
 }
 
 setHooksFromConfig(process.cwd(), process.argv)
